@@ -11,10 +11,11 @@
 }
 
 body {
-  height: 100vh;
-  display: flex;
+  height: 100%;
+  min-height: 95vh;
+  /* display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: space-between; */
 }
 
 .errorCont {
@@ -32,5 +33,13 @@ body {
 }
 
 .errorCont button:hover {
-   background-color: aliceblue;
+  background-color: aliceblue;
+}
+
+.loaderCont {
+  text-align: center;
+}
+
+.notFoundCont {
+  margin: 0 auto;
 }
