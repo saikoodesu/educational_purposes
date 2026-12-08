@@ -2,11 +2,17 @@ import React, { Suspense } from "react";
 import styles from "./page.module.css";
 import ProductCard from "@/components/ProductCard/ProductCard";
 
-const ProductPage = async () => {
-  "use cache";
+export const instant = false;
+const ProductPage = async ({ params, searchParams }) => {
+  // "use cache";
+  // query parameter:
+  // ?category=ელექტრო
+  const { category } = await searchParams;
+  // ჩვენი api:
+  // http://localhost:3000/api/products?category=${category}
 
   // სერვერის მხარეს fetching:
-  const products = await fetch("https://fakestoreapi.com/products");
+  const products = await fetch(`http://localhost:3000/api/products?category=${category}`);
   const parsedData = await products.json();
 
   // console.log(parsedData[0]);
